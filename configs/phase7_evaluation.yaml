@@ -1,0 +1,42 @@
+# Phase 7: evaluation + ablations. Base env numbers mirror Phase 4.
+seed: 42
+
+horizon_days: 30
+shelf_life_days: 3
+g_age: [1.0, 0.85, 0.70]
+price: 1.0
+unit_cost: 0.7
+waste_penalty: 0.1
+markdown_grid: [0.0, 0.1, 0.2, 0.3]
+order_step: 0.5
+max_order_multiplier: 2.0
+demand_noise_sigma: 0.1
+
+n_train_episodes: 60
+train_seed_start: 1000
+n_eval_episodes: 200
+test_seed_start: 5000
+
+# small-case DP settings (must match configs/phase5_baselines.yaml)
+dp_max_mean_base: 2.0
+n_dp_episodes: 10
+
+# each entry overrides the base env; eps_column swaps the Phase 3 eps for an
+# interval end, applied to BOTH base-demand construction and the markdown lift
+ablations:
+  main: {}
+  cost_low:
+    unit_cost: 0.6
+  cost_high:
+    unit_cost: 0.75
+  shelf_life_2:
+    shelf_life_days: 2
+    g_age: [1.0, 0.70]
+  g_flat:
+    g_age: [1.0, 0.9, 0.8]
+  g_steep:
+    g_age: [1.0, 0.75, 0.5]
+  eps_low:
+    eps_column: ci_lo
+  eps_high:
+    eps_column: ci_hi

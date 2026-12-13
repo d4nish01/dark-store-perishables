@@ -1,0 +1,28 @@
+# Phase 6: PPO training. Env numbers mirror configs/phase4_simulator.yaml.
+seed: 42
+
+# env (same assumptions as Phase 4)
+horizon_days: 30
+shelf_life_days: 3
+g_age: [1.0, 0.85, 0.70]
+price: 1.0
+unit_cost: 0.7
+waste_penalty: 0.1
+markdown_grid: [0.0, 0.1, 0.2, 0.3]
+order_step: 0.5
+max_order_multiplier: 2.0
+demand_noise_sigma: 0.1
+
+# PPO (stable-baselines3)
+train_seeds: [0, 1, 2, 3, 4]   # >= 5 seeds, report mean +/- std
+total_timesteps: 30000
+net_arch: [64, 64]
+n_steps: 2048
+batch_size: 64
+learning_rate: 0.0003
+ent_coef: 0.01
+gamma: 0.99
+
+# evaluation: the SAME test episode seeds as Phase 5 baselines
+test_seed_start: 5000
+n_eval_episodes: 200

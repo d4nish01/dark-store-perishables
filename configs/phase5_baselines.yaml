@@ -1,0 +1,26 @@
+# Phase 5: baselines + exact DP. Env numbers mirror configs/phase4_simulator.yaml.
+seed: 42
+
+# env (same assumptions as Phase 4)
+horizon_days: 30
+shelf_life_days: 3
+g_age: [1.0, 0.85, 0.70]
+price: 1.0
+unit_cost: 0.7
+waste_penalty: 0.1
+markdown_grid: [0.0, 0.1, 0.2, 0.3]
+order_step: 0.5
+max_order_multiplier: 2.0
+demand_noise_sigma: 0.1
+
+# tuning / evaluation split (honest baselines: tune on train seeds only)
+n_train_episodes: 60
+train_seed_start: 1000
+n_eval_episodes: 200
+test_seed_start: 5000
+
+# exact DP on small cases
+dp_max_mean_base: 2.0     # "small case": series mean base demand <= this
+stock_cap_multiplier: 2.0 # total stock cap = 2x series mean base demand
+dp_demand_nodes: 7        # Gauss-Hermite nodes for the demand noise
+n_dp_episodes: 10

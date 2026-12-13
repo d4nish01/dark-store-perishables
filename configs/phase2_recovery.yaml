@@ -1,0 +1,20 @@
+# Phase 2: demand recovery + re-censoring evaluation.
+seed: 42
+
+# date-wise split: days before this date train the profile / LightGBM,
+# clean days on/after it are artificially censored and used as ground truth.
+# Last 18 of the 90 days (2024-03-28 .. 2024-06-25). Never a random split.
+eval_start: "2024-06-08"
+
+# Method A: recovered = pre_sales * min(1/pre_share, scale_cap)
+scale_cap: 3.0
+
+# re-censoring: uniform censor-start hour inside the 6:00-21:00 operating window
+censor_hour_range: [6, 22]
+
+# Method B
+lightgbm:
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  subsample: 0.8

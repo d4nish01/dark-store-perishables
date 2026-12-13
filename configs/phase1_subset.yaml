@@ -1,0 +1,15 @@
+# Phase 1 working-subset definition. Everything later runs on this subset first.
+# Choice is documented in docs/data_note.md (why this city / these categories).
+seed: 42
+
+# one city, all its stores. city 6: 43 stores, 210 products, mid-size by sales
+# (city 0 with 290 stores would make the subset too heavy for a laptop).
+city_id: 6
+
+# the 3 first-level categories with the highest total sales inside city 6
+categories: [4, 29, 21]
+
+# keep the top-N products by total sales inside those categories (playbook: 20-50)
+n_products: 30
+
+# all 90 days are kept; no date filtering happens here

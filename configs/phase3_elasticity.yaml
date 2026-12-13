@@ -1,0 +1,19 @@
+# Phase 3: discount elasticity per category.
+seed: 42
+
+# which Phase-2 recovered demand to regress on (LightGBM won the re-censoring test)
+method: lightgbm
+
+# playbook flags: eps below/above these = confounding or too little variation
+flag_below: 0.2
+flag_above: 5.0
+
+# stated fallback when a category's estimate is unusable: run low/mid/high
+fallback_eps_range: [1.0, 3.0]
+
+# age factor g(a) - pure assumption (dataset has no stock age):
+# fresh / one day left / last day. Phase 7 re-runs with the alternatives.
+age_factor_g: [1.0, 0.85, 0.70]
+age_factor_alternatives:
+  - [1.0, 0.9, 0.8]
+  - [1.0, 0.75, 0.5]

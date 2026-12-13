@@ -1,0 +1,19 @@
+# Phase 4: simulator config. Every number here is a STATED ASSUMPTION unless
+# it comes from an earlier phase; Phase 7 reruns experiments at low/mid/high.
+seed: 42
+
+horizon_days: 30          # one episode = one series over this many days
+shelf_life_days: 3        # playbook: 2-3 days for fresh perishables
+g_age: [1.0, 0.85, 0.70]  # Phase 3 stated assumption (no age data in dataset)
+
+price: 1.0                # normalised (dataset is globally normalised)
+unit_cost: 0.7            # playbook range: 60-75% of price; mid as default
+waste_penalty: 0.1        # per wasted unit, on top of the lost unit cost
+
+markdown_grid: [0.0, 0.1, 0.2, 0.3]   # markdown depth options on last-day stock
+order_step: 0.5           # order quantity grid step (units)
+max_order_multiplier: 2.0 # order grid tops at 2x mean base demand
+
+demand_noise_sigma: 0.1   # lognormal multiplicative noise on daily demand
+
+n_smoke_episodes: 200     # smoke-run size (validation, not a baseline)
