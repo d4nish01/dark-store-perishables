@@ -153,3 +153,28 @@ def test_baseline_eval_table():
     # the BEST tuned baseline must at least match the untuned sanity policy
     # (per-rule test reward can dip below it: tuning maximises train reward)
     assert tuned["reward_mean"].max() >= sanity["reward_mean"].iloc[0]
+
+
+def test_dp_optimum_matches_the_environment_on_a_fine_order_grid():
+    """The DP counts stock in grid steps of order_step units. Demand and money
+    have to be converted the same way, or the "optimum" belongs to a model
+    where the shelf holds twice what the environment holds."""
+    panel = tiny_panel(base=2.0, days=2, eps=0.0)
+    env = make_env(panel, horizon_days=1, order_step=0.5,
+                   markdown_grid=(0.0,))
+    series = env.series_index[(1, 1)].iloc[:1].reset_index(drop=True)
+    sol = DPSolution(series, env, cap=8, n_nodes=7)
+    action = sol.act(np.zeros(env.L), 0)
+
+    best_reward, best_action = -np.inf, None
+    for q in range(env.n_order_steps):
+        env.reset(seed=1, options={"series_key": (1, 1), "start": 0})
+        _, r, *_ = env.step(np.array([q, 0]))
+        if r > best_reward + 1e-12:
+            best_reward, best_action = r, (q, 0)
+
+    assert tuple(action) == best_action
+    assert best_action == (4, 0)          # order 2.0 units against demand 2.0
+    env.reset(seed=1, options={"series_key": (1, 1), "start": 0})
+    _, reward, *_ = env.step(action)
+    assert reward == pytest.approx(best_reward)
