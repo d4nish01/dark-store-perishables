@@ -113,7 +113,9 @@ class DPSolution:
                 lift = (1.0 - d) ** (-eps)
                 q_val = np.zeros(N)
                 for nw, pw in zip(noise, prob):
-                    demand = d0 * lift * nw
+                    # Stock, orders and waste are counted in grid steps of
+                    # `order_step` units, so demand and money convert too.
+                    demand = d0 * lift * nw / step
                     # FIFO sales with age acceptance g
                     sold = np.zeros_like(x)
                     remaining = np.full(N, demand)
@@ -124,10 +126,12 @@ class DPSolution:
                         remaining = np.maximum(remaining, 0.0)
                     left = x - sold
                     sales = sold.sum(axis=1)
-                    revenue = env.price * (sales - sold[:, self.L - 1]
-                                           + sold[:, self.L - 1] * (1.0 - d))
+                    revenue = env.price * step * (
+                        sales - sold[:, self.L - 1]
+                        + sold[:, self.L - 1] * (1.0 - d))
                     waste = left[:, self.L - 1]
-                    r = revenue - env.unit_cost * q - env.waste_penalty * waste
+                    r = (revenue - env.unit_cost * step * q
+                         - env.waste_penalty * step * waste)
                     nxt = np.zeros_like(left)
                     nxt[:, 1:] = left[:, :-1]   # age one day
                     proj = project_many(nxt, self.cap)
